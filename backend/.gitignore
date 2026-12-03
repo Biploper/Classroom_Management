@@ -102,3 +102,7 @@ Thumbs.db
 # Database local files (if applicable)
 *.sqlite
 *.sqlite3
+
+uploads/
+jar.txt
+

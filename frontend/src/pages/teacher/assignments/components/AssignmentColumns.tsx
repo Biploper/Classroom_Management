@@ -12,6 +12,7 @@ import { DataTableSorter } from '@/components/refine-ui/data-table/data-table-so
 import { formatDate, formatDateTime } from '@/lib/assignment-status'
 import type { Assignment } from '@/types/assignment'
 import AssignmentStatusBadge from './AssignmentStatusBadge'
+import { Badge } from '@/components/ui/badge'
 
 interface ColumnHandlers {
   onView: (assignment: Assignment) => void
@@ -23,7 +24,12 @@ export const getAssignmentColumns = ({ onView, onEdit, onDelete }: ColumnHandler
   {
     id: 'title',
     accessorKey: 'title',
-    header: ({ column }) => <DataTableSorter column={column} title='Assignment' />,
+    header: ({ column }) => (
+      <div className='flex items-center gap-1'>
+        <span>Assignments</span>
+        <DataTableSorter column={column} aria-label='Sort by assignment' />
+      </div>
+    ),
     cell: ({ row }) => {
       const a = row.original
       return (
@@ -34,6 +40,33 @@ export const getAssignmentColumns = ({ onView, onEdit, onDelete }: ColumnHandler
       )
     },
   },
+    {
+    id: 'subject',
+    header: 'Subject',
+    enableSorting: false,
+    cell: ({ row }) => (
+      <div>
+        <p className='font-medium'>{row.original.subject}</p>
+        <p className='text-xs text-muted-foreground'>{row.original.course}</p>
+      </div>
+    ),
+  },
+  {
+    id: 'sections',
+    header: 'Sections',
+    enableSorting: false,
+    cell: ({ row }) => (
+      <div className='flex flex-wrap gap-1'>
+        {row.original.sections.length === 0 ? (
+          <span className='text-xs text-muted-foreground'>None</span>
+        ) : (
+          row.original.sections.map((s) => (
+            <Badge key={s} variant='secondary'>{s}</Badge>
+          ))
+        )}
+      </div>
+    ),
+  },
   {
     id: 'status',
     header: 'Status',
@@ -43,7 +76,12 @@ export const getAssignmentColumns = ({ onView, onEdit, onDelete }: ColumnHandler
   {
     id: 'due_date',
     accessorKey: 'due_date',
-    header: ({ column }) => <DataTableSorter column={column} title='Due date' />,
+    header: ({ column }) => (
+      <div className='flex items-center gap-1'>
+        <span>Due date</span>
+        <DataTableSorter column={column} aria-label='Sort by due date' />
+      </div>
+    ),
     cell: ({ row }) => {
       const due = row.original.due_date
       return <span className='whitespace-nowrap text-muted-foreground'>{due ? formatDateTime(due) : '—'}</span>
@@ -52,14 +90,19 @@ export const getAssignmentColumns = ({ onView, onEdit, onDelete }: ColumnHandler
   {
     id: 'created_at',
     accessorKey: 'created_at',
-    header: ({ column }) => <DataTableSorter column={column} title='Created' />,
+    header: ({ column }) => (
+      <div className='flex items-center gap-1'>
+        <span>Created</span>
+        <DataTableSorter column={column} aria-label='Sort by created date' />
+      </div>
+    ),
     cell: ({ row }) => (
       <span className='whitespace-nowrap text-muted-foreground'>{formatDate(row.original.created_at)}</span>
     ),
   },
   {
     id: 'actions',
-    header: () => <span className='sr-only'>Actions</span>,
+    header: () => <span>Actions</span>,
     enableSorting: false,
     cell: ({ row }) => {
       const a = row.original

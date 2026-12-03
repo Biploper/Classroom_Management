@@ -1,6 +1,7 @@
 import type { ElementType } from 'react'
 import { useCreate, useUpdate } from '@refinedev/core'
-import { CalendarClock, CalendarPlus, FilePlus2, Pencil, SquarePen } from 'lucide-react'
+import { BookOpen, CalendarClock, CalendarPlus, FilePlus2, GraduationCap, Pencil, SquarePen, Users } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { formatDateTime, toDateTimeLocal } from '@/lib/assignment-status'
@@ -81,6 +82,9 @@ const EditContent = ({ assignment, onClose }: { assignment: Assignment; onClose:
           title: assignment.title,
           description: assignment.description ?? '',
           due_date: toDateTimeLocal(assignment.due_date),
+          subject: assignment.subject,
+          course: assignment.course,
+          sections: assignment.sections,
         }}
         submitLabel='Save changes'
         onSubmit={handleSubmit}
@@ -114,6 +118,8 @@ const ShowContent = ({
       </div>
 
       <dl className='grid grid-cols-1 gap-3 sm:grid-cols-2'>
+        <Meta icon={BookOpen} label='Subject' value={assignment.subject} />
+        <Meta icon={GraduationCap} label='Course' value={assignment.course} />
         <Meta
           icon={CalendarClock}
           label='Due'
@@ -121,6 +127,24 @@ const ShowContent = ({
         />
         <Meta icon={CalendarPlus} label='Created' value={formatDateTime(assignment.created_at)} />
       </dl>
+
+      <div className='flex items-start gap-3 rounded-lg border p-3'>
+        <Users className='mt-0.5 h-4 w-4 text-muted-foreground' />
+        <div>
+          <p className='text-xs text-muted-foreground'>Sections</p>
+          <div className='mt-1 flex flex-wrap gap-1'>
+            {assignment.sections.length === 0 ? (
+              <span className='text-sm text-muted-foreground'>None (no student can see this)</span>
+            ) : (
+              assignment.sections.map((s) => (
+                <Badge key={s} variant='secondary'>
+                  Section {s}
+                </Badge>
+              ))
+            )}
+          </div>
+        </div>
+      </div>
     </div>
 
     <DialogFooter className='gap-2 sm:gap-0'>

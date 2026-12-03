@@ -1,4 +1,6 @@
-import { createSimpleRestDataProvider } from "@refinedev/rest/simple-rest";
-export const { dataProvider, kyInstance } = createSimpleRestDataProvider({
-  apiURL: import.meta.env.VITE_API_URL,
-});
+import axios from "axios";
+import dataProviderSimpleRest from "@refinedev/simple-rest";
+import { API_BASE } from "@/lib/api";
+
+const axiosInstance = axios.create({ withCredentials: true });
+export const dataProvider = dataProviderSimpleRest(API_BASE, axiosInstance);

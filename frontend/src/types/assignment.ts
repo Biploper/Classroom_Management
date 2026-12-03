@@ -2,6 +2,9 @@ export interface Assignment {
   id: number
   title: string
   description: string | null
+  subject: string
+  course: string
+  sections: string[]
   due_date: string | null
   created_at: string
 }
