@@ -13,12 +13,13 @@ dist
 dist-ssr
 *.local
 
+
 # Environment variables
 .env
 .env.local
 
 # Editor directories and files
-
+uploads/
 .vscode/_
 !.vscode/extensions.json
 .idea

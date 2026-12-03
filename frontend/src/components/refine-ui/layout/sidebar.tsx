@@ -5,6 +5,7 @@ import {
   useMenu,
   useLink,
   useRefineOptions,
+  usePermissions,
   type TreeMenuItem,
 } from "@refinedev/core";
 import {
@@ -15,6 +16,8 @@ import {
   useSidebar as useShadcnSidebar,
   SidebarTrigger as ShadcnSidebarTrigger,
 } from "@/components/ui/sidebar";
+import { useEffect } from "react";
+import { useLocation } from "react-router";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -31,9 +34,18 @@ import { ChevronRight, ListIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function Sidebar() {
-  const { open } = useShadcnSidebar();
+ const { open, isMobile, setOpenMobile } = useShadcnSidebar();
   const { menuItems, selectedKey } = useMenu();
+    const { data: role } = usePermissions<string>({});
+     const { pathname } = useLocation();
 
+       useEffect(() => {
+    if (isMobile) setOpenMobile(false);
+  }, [pathname, isMobile, setOpenMobile]);
+
+  const visibleItems = menuItems.filter(
+    (item: TreeMenuItem) => !item.meta?.roles || (role && item.meta.roles.includes(role))
+  );
   return (
     <ShadcnSidebar collapsible="icon" className={cn("border-none")}>
       <ShadcnSidebarRail />
@@ -55,7 +67,7 @@ export function Sidebar() {
           }
         )}
       >
-        {menuItems.map((item: TreeMenuItem) => (
+         {visibleItems.map((item: TreeMenuItem) => (
           <SidebarItem
             key={item.key || item.name}
             item={item}

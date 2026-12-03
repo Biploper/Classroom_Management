@@ -8,6 +8,7 @@ import {
 } from "../validations/assignment.schema.js";
 
 // Only these columns can be sorted on (never pass user input straight to SQL)
+
 const findDuplicate = async (
   title: string,
   dueDate: Date | null | undefined,
